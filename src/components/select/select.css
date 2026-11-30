@@ -1,0 +1,147 @@
+.field {
+  display: grid;
+  gap: var(--space-3xs);
+  max-width: 22rem;
+}
+
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Baseline styling for all browsers (including legacy fallback) */
+.select {
+  width: 100%;
+  padding: var(--space-2xs) var(--space-xs);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.select:hover {
+  border-color: var(--focus-ring);
+}
+
+/* Progressive enhancement: Rich customisable <select> */
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+  }
+
+  /* Customise the native dropdown chevron */
+  .select::picker-icon {
+    color: var(--text-secondary);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  /* Style the Top-Layer dropdown listbox */
+  .select::picker(select) {
+    margin-block-start: var(--space-3xs);
+    padding: var(--space-3xs);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-raised);
+    color: var(--text-primary);
+    box-shadow: 0 10px 15px -3px oklch(0 0 0 / 0.12), 0 4px 6px -4px oklch(0 0 0 / 0.08);
+
+    /* Discrete entry/exit animation */
+    opacity: 0;
+    transform: translateY(-0.25rem);
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out),
+      overlay var(--duration-fast) allow-discrete,
+      display var(--duration-fast) allow-discrete;
+  }
+
+  .select:open::picker(select) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    .select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+    }
+  }
+
+  /* Rich option layout */
+  .select option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) ease;
+  }
+
+  .select option:hover,
+  .select option:focus-visible {
+    background-color: var(--surface-subtle);
+  }
+
+  .select option:checked {
+    background-color: color-mix(in oklch, var(--interactive-bg) 12%, transparent);
+    font-weight: 500;
+  }
+
+  /* Native checkmark indicator inside <option> */
+  .select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--interactive-bg);
+  }
+
+  /* Keep the selected button compact by hiding the secondary description inside the trigger */
+  selectedcontent {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  selectedcontent .select__option-desc {
+    display: none;
+  }
+
+  .select__option-text {
+    display: grid;
+    gap: 1px;
+  }
+
+  .select__option-desc {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .select__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+  }
+
+  .select__dot--prod    { background-color: var(--status-success); }
+  .select__dot--staging { background-color: oklch(0.72 0.18 75); }
+  .select__dot--preview { background-color: var(--interactive-bg); }
+}

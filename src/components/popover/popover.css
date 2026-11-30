@@ -1,0 +1,89 @@
+.popover-menu {
+  /* Reset UA popover margin & border */
+  margin: 0;
+  padding: var(--space-3xs);
+  min-width: 12.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: 0 10px 15px -3px oklch(0 0 0 / 0.12), 0 4px 6px -4px oklch(0 0 0 / 0.08);
+
+  /* Fallback positioning for browsers without CSS Anchor Positioning */
+  position: fixed;
+  inset: auto;
+
+  /* Discrete entry/exit animation */
+  opacity: 0;
+  transform: translateY(-0.25rem) scale(0.97);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    overlay var(--duration-fast) allow-discrete,
+    display var(--duration-fast) allow-discrete;
+}
+
+.popover-menu:popover-open {
+  display: grid;
+  gap: 2px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .popover-menu:popover-open {
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.97);
+  }
+}
+
+/* Progressive enhancement: Native CSS Anchor Positioning */
+@supports (position-area: bottom span-right) {
+  .popover-menu {
+    position: absolute;
+    /* Align below trigger, flush with left edge, spanning rightward */
+    position-area: bottom span-right;
+    margin-block-start: var(--space-3xs);
+
+    /* Automatically flip above trigger if clipped by bottom viewport edge */
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+/* Menu items */
+.popover-menu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-2xs) var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.popover-menu__item:hover,
+.popover-menu__item:focus-visible {
+  background-color: var(--surface-subtle);
+  outline-offset: -2px;
+}
+
+.popover-menu__item--danger {
+  color: var(--status-danger);
+}
+
+.popover-menu__item--danger:hover,
+.popover-menu__item--danger:focus-visible {
+  background-color: color-mix(in oklch, var(--status-danger) 12%, transparent);
+}
+
+.popover-menu__separator {
+  margin: var(--space-3xs) 0;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+}

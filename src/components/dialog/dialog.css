@@ -1,0 +1,119 @@
+.dialog {
+  /* Reset native <dialog> defaults */
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: 0 20px 25px -5px oklch(0 0 0 / 0.15), 0 8px 10px -6px oklch(0 0 0 / 0.1);
+
+  /* Responsive sizing without media queries */
+  width: min(92vw, 28rem);
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+
+  /* Exit transition state */
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.98);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+/* Open state */
+.dialog[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Entry starting state for smooth fade + lift */
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
+/* Backdrop styling & discrete animation */
+.dialog::backdrop {
+  background-color: var(--surface-backdrop);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Internal layout regions */
+.dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-md) var(--space-xs);
+}
+
+.dialog__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.dialog__close {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.dialog__close:hover {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.dialog__body {
+  overflow-y: auto;
+  padding: var(--space-xs) var(--space-md) var(--space-md);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.dialog__body p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--surface-subtle);
+}

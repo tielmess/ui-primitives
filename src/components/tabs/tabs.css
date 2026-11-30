@@ -1,0 +1,102 @@
+.tabs {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.tabs__list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  border-bottom: 1px solid var(--border-subtle);
+  anchor-scope: --active-tab;
+}
+
+.tabs__tab {
+  position: relative;
+  padding: var(--space-2xs) var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.tabs__tab:hover {
+  color: var(--text-primary);
+  background-color: var(--surface-subtle);
+}
+
+.tabs__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.tabs__tab[aria-selected="true"] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Fallback active underline for browsers without CSS Anchor Positioning */
+.tabs__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 2px;
+  background-color: var(--interactive-bg);
+}
+
+/* Progressive enhancement: Gliding indicator via CSS Anchor Positioning */
+@supports (anchor-name: --active-tab) {
+  .tabs__tab[aria-selected="true"] {
+    anchor-name: --active-tab;
+  }
+
+  /* Disable static per-tab line in favour of shared sliding indicator */
+  .tabs__tab[aria-selected="true"]::after {
+    content: none;
+  }
+
+  .tabs__list::after {
+    content: "";
+    position: absolute;
+    position-anchor: --active-tab;
+    left: anchor(left);
+    right: anchor(right);
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--interactive-bg);
+    border-radius: var(--radius-full);
+    transition:
+      left var(--duration-base) var(--ease-out),
+      right var(--duration-base) var(--ease-out);
+  }
+}
+
+.tabs__panel {
+  padding: var(--space-md);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.tabs__panel[hidden] {
+  display: none;
+}
+
+.tabs__panel h3 {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+}
+
+.tabs__panel p {
+  margin: 0;
+  text-wrap: pretty;
+}

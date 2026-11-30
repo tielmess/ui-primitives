@@ -1,0 +1,18 @@
+/* 1. Establish explicit cascade priority (lowest to highest) */
+@layer reset, tokens, base, components, utilities;
+
+/* 2. Core foundations */
+@import "./styles/reset.css" layer(reset);
+@import "./styles/tokens.css" layer(tokens);
+@import "./styles/base.css" layer(base);
+@import "./styles/utilities.css" layer(utilities);
+
+/* 3. Component styles */
+@import "./components/dialog/dialog.css" layer(components);
+@import "./components/popover/popover.css" layer(components);
+@import "./components/accordion/accordion.css" layer(components);
+@import "./components/select/select.css" layer(components);
+@import "./components/tabs/tabs.css" layer(components);
+@import "./components/toast/toast.css" layer(components);
+@import "./components/combobox/combobox.css" layer(components);
+@import "./components/table/table.css" layer(components);
