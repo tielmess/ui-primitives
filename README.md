@@ -2,10 +2,7 @@
 
 **Accessible, zero-dependency UI components built on Semantic HTML, Modern Vanilla CSS, and minimal progressive-enhancement JavaScript.**
 
-[![Live Demo](https://img.shields.io/badge/demo-live_showcase-blue?style=flat-square)](https://trudymessingham.co.uk/portfolio/ui-concept-lab/ui-primitives/)
-[![Dependencies](https://img.shields.io/badge/dependencies-0-success?style=flat-square)](#)
-[![Lighthouse Accessibility](https://img.shields.io/badge/accessibility-100%2F100-success?style=flat-square)](#)
-[![Build Step](https://img.shields.io/badge/build_step-none-lightgrey?style=flat-square)](#)
+[Live Demo](https://trudymessingham.co.uk/portfolio/ui-concept-lab/ui-primitives/)
 
 `ui-primitives` is a lightweight component suite exploring how far modern web standards can replace heavy UI frameworks and positioning libraries. By leaning on native Top-Layer APIs, CSS Anchor Positioning, Cascade Layers, and WAI-ARIA authoring practices, half of the library runs with **zero JavaScript**, while interactive composite widgets require under 100 lines of modular ES code each.
 
