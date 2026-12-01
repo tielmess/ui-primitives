@@ -166,3 +166,7 @@
   color: var(--text-link);
   text-decoration: underline;
 }
+
+.site-footer a:hover {
+  background-color: var(--surface-subtle);
+}
