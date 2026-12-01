@@ -154,3 +154,15 @@
   align-items: center;
   gap: var(--space-sm);
 }
+
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--surface-raised);
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--text-link);
+  text-decoration: underline;
+}
