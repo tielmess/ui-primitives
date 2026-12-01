@@ -165,8 +165,14 @@
 .site-footer a {
   color: var(--text-link);
   text-decoration: underline;
+  padding: 0.1rem 0.35rem;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 .site-footer a:hover {
-  background-color: var(--surface-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--interactive-bg);
+  color: var(--interactive-fg);
 }
