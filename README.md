@@ -146,7 +146,7 @@ Every component is built against the **WAI-ARIA Authoring Practices Guide (APG)*
 - [x] **Focus Visibility & Management:** High-contrast `:focus-visible` outlines across all interactive controls, programmatic focus return on modal dismissal, and `aria-activedescendant` virtual focus in comboboxes.
 - [x] **Screen Reader Announcements:** Verified semantic roles, labels, and live regions (`role="status"`, `aria-live="polite"`, `aria-sort`) using **VoiceOver (macOS)** and **NVDA (Windows)**.
 - [x] **Reduced Motion:** Global `@media (prefers-reduced-motion: reduce)` rule neutralises transitions and animations for motion-sensitive users.
-- [x] **Automated Audits:** 100/100 Accessibility and Best Practices scores via Chrome Lighthouse and axe DevTools.
+- [x] **Automated Audits:** 100/100 Accessibility and Best Practices scores via Chrome Lighthouse and WAVE.
 
 ---
 
