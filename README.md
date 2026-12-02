@@ -14,12 +14,13 @@
 
 Declarative HTML and Modern CSS patterns requiring **0 bytes of JavaScript**:
 
-| Component               | Native APIs & CSS Features                                                     | Accessibility & Behaviour                                                                                     |
-| :---------------------- | :----------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
-| **Modal Dialog**        | `<dialog>`, `commandfor` / `command`, `closedby="any"`, `@starting-style`      | Native focus trapping, `Escape` dismissal, backdrop blur, and automatic focus restoration on close.           |
-| **Popover Action Menu** | `popover="auto"`, `popovertarget`, `position-area`, `position-try-fallbacks`   | Top-Layer promotion (immune to `z-index` clipping), light-dismiss, and automatic viewport collision flipping. |
-| **Exclusive Accordion** | `<details name="...">`, `<summary>`, `interpolate-size: allow-keywords`        | Native mutual exclusion across sibling disclosures with smooth intrinsic height transitions (`0` to `auto`).  |
-| **Rich Custom Select**  | `<select>`, `<selectedcontent>`, `appearance: base-select`, `::picker(select)` | Full native form participation, type-ahead search, and mobile OS pickers with rich HTML option layouts.       |
+| Component                     | Native APIs & CSS Features                                                               | Accessibility & Behaviour                                                                                                |
+| :---------------------------- | :--------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| **Modal Dialog**              | `<dialog>`, `commandfor` / `command`, `closedby="any"`, `@starting-style`                | Native focus trapping, `Escape` dismissal, backdrop blur, and automatic focus restoration on close.                      |
+| **Popover Action Menu**       | `popover="auto"`, `popovertarget`, `position-area`, `position-try-fallbacks`             | Top-Layer promotion (immune to `z-index` clipping), light-dismiss, and automatic viewport collision flipping.            |
+| **Exclusive Accordion**       | `<details name="...">`, `<summary>`, `interpolate-size: allow-keywords`                  | Native mutual exclusion across sibling disclosures with smooth intrinsic height transitions (`0` to `auto`).             |
+| **Rich Custom Select**        | `<select>`, `<selectedcontent>`, `appearance: base-select`, `::picker(select)`           | Full native form participation, type-ahead search, and mobile OS pickers with rich HTML option layouts.                  |
+| **Carousel & Scroll Gallery** | `scroll-snap-type`, `::scroll-button()`, `::scroll-marker`, `animation-timeline: view()` | Native prev/next buttons, active pagination dots, container-responsive cards, and 60fps scroll-driven slide transitions. |
 
 ### Tier 2 - Progressive-Enhancement Widgets
 
