@@ -77,14 +77,15 @@ ui-primitives/
 │   │   ├── base.css            # Base typography, :focus-visible, reduced-motion
 │   │   └── utilities.css       # .visually-hidden & base button primitives
 │   └── components/
+│       ├── accordion/          # accordion.css
+│       ├── carousel/           # carousel.css
+│       ├── combobox/           # combobox.css, combobox.js
 │       ├── dialog/             # dialog.css
 │       ├── popover/            # popover.css
-│       ├── accordion/          # accordion.css
 │       ├── select/             # select.css
+│       ├── table/              # table.css, table.js
 │       ├── tabs/               # tabs.css, tabs.js
-│       ├── toast/              # toast.css, toast.js
-│       ├── combobox/           # combobox.css, combobox.js
-│       └── table/              # table.css, table.js
+│       └── toast/              # toast.css, toast.js
 └── docs/
     ├── docs.css                # Showcase layout styles
     └── docs.js                 # Theme switcher & demo triggers
