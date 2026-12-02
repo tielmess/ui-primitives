@@ -112,12 +112,12 @@
 
   .carousel__track::scroll-button(left) {
     content: "←" / "Previous slide";
-    left: calc(anchor(left) + var(--space-xs));
+    left: calc(anchor(left) + var(--space-m-1-25));
   }
 
   .carousel__track::scroll-button(right) {
     content: "→" / "Next slide";
-    right: calc(anchor(right) + var(--space-xs));
+    right: calc(anchor(right) + var(--space-m-1-25));
   }
 
   .carousel__track::scroll-button(left):hover:not(:disabled),
