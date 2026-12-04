@@ -17,3 +17,4 @@
 @import "./components/combobox/combobox.css" layer(components);
 @import "./components/table/table.css" layer(components);
 @import "./components/carousel/carousel.css" layer(components);
+@import "./components/forms/forms.css" layer(components);

@@ -14,13 +14,14 @@
 
 Declarative HTML and Modern CSS patterns requiring **0 bytes of JavaScript**:
 
-| Component                     | Native APIs & CSS Features                                                               | Accessibility & Behaviour                                                                                                |
-| :---------------------------- | :--------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
-| **Modal Dialog**              | `<dialog>`, `commandfor` / `command`, `closedby="any"`, `@starting-style`                | Native focus trapping, `Escape` dismissal, backdrop blur, and automatic focus restoration on close.                      |
-| **Popover Action Menu**       | `popover="auto"`, `popovertarget`, `position-area`, `position-try-fallbacks`             | Top-Layer promotion (immune to `z-index` clipping), light-dismiss, and automatic viewport collision flipping.            |
-| **Exclusive Accordion**       | `<details name="...">`, `<summary>`, `interpolate-size: allow-keywords`                  | Native mutual exclusion across sibling disclosures with smooth intrinsic height transitions (`0` to `auto`).             |
-| **Rich Custom Select**        | `<select>`, `<selectedcontent>`, `appearance: base-select`, `::picker(select)`           | Full native form participation, type-ahead search, and mobile OS pickers with rich HTML option layouts.                  |
-| **Carousel & Scroll Gallery** | `scroll-snap-type`, `::scroll-button()`, `::scroll-marker`, `animation-timeline: view()` | Native prev/next buttons, active pagination dots, container-responsive cards, and 60fps scroll-driven slide transitions. |
+| Component                     | Native APIs & CSS Features                                                               | Accessibility & Behaviour                                                                                                         |
+| :---------------------------- | :--------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| **Modal Dialog**              | `<dialog>`, `commandfor` / `command`, `closedby="any"`, `@starting-style`                | Native focus trapping, `Escape` dismissal, backdrop blur, and automatic focus restoration on close.                               |
+| **Popover Action Menu**       | `popover="auto"`, `popovertarget`, `position-area`, `position-try-fallbacks`             | Top-Layer promotion (immune to `z-index` clipping), light-dismiss, and automatic viewport collision flipping.                     |
+| **Exclusive Accordion**       | `<details name="...">`, `<summary>`, `interpolate-size: allow-keywords`                  | Native mutual exclusion across sibling disclosures with smooth intrinsic height transitions (`0` to `auto`).                      |
+| **Rich Custom Select**        | `<select>`, `<selectedcontent>`, `appearance: base-select`, `::picker(select)`           | Full native form participation, type-ahead search, and mobile OS pickers with rich HTML option layouts.                           |
+| **Carousel & Scroll Gallery** | `scroll-snap-type`, `::scroll-button()`, `::scroll-marker`, `animation-timeline: view()` | Native prev/next buttons, active pagination dots, container-responsive cards, and 60fps scroll-driven slide transitions.          |
+| **Smart Form Controls Suite** | `field-sizing: content`, `:user-invalid`, `:has()`, `role="switch"`                      | Auto-growing textareas, polite post-interaction validation errors, automatic required markers, and RTL-ready accessible switches. |
 
 ### Tier 2 - Progressive-Enhancement Widgets
 
@@ -81,6 +82,7 @@ ui-primitives/
 │       ├── carousel/           # carousel.css
 │       ├── combobox/           # combobox.css, combobox.js
 │       ├── dialog/             # dialog.css
+│       ├── forms/              # forms.css
 │       ├── popover/            # popover.css
 │       ├── select/             # select.css
 │       ├── table/              # table.css, table.js
@@ -130,13 +132,17 @@ Import the master stylesheet and initialise only the interactive modules you nee
 
 ## Browser Support & Graceful Degradation
 
-| Feature                                 | Baseline Support          | Fallback Strategy                                                                        |
-| :-------------------------------------- | :------------------------ | :--------------------------------------------------------------------------------------- |
-| **`<dialog>` & Popover API**            | Baseline Widely Available | Native browser support across Chrome, Edge, Firefox, and Safari.                         |
-| **CSS Cascade Layers & `light-dark()`** | Baseline Widely Available | Native browser support across all modern engines.                                        |
-| **CSS Anchor Positioning**              | Chromium 125+, Safari 26+ | Wrapped in `@supports`; falls back to fixed positioning or per-tab underline indicators. |
-| **`interpolate-size: allow-keywords`**  | Chromium 129+             | Wrapped in `@supports`; `<details>` opens/closes immediately without height transition.  |
-| **`appearance: base-select`**           | Chromium 135+             | Wrapped in `@supports`; renders standard accessible OS `<select>` dropdown.              |
+| Feature                                                  | Baseline Support          | Fallback Strategy                                                                                                                               |
+| :------------------------------------------------------- | :------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`<dialog>` & Popover API**                             | Baseline Widely Available | Native browser support across Chrome, Edge, Firefox, and Safari.                                                                                |
+| **CSS Cascade Layers & `light-dark()`**                  | Baseline Widely Available | Native browser support across all modern engines.                                                                                               |
+| **CSS Anchor Positioning**                               | Chromium 125+, Safari 26+ | Wrapped in `@supports`; falls back to fixed positioning or per-tab underline indicators.                                                        |
+| **`interpolate-size: allow-keywords`**                   | Chromium 129+             | Wrapped in `@supports`; `<details>` opens/closes immediately without height transition.                                                         |
+| **`appearance: base-select`**                            | Chromium 135+             | Wrapped in `@supports`; renders standard accessible OS `<select>` dropdown.                                                                     |
+| **CSS Carousel (`::scroll-button` / `::scroll-marker`)** | Chromium 135+             | Wrapped in `@supports selector(...)`; degrades to a keyboard-focusable (`tabindex="0"`) smooth scroll-snap gallery with visible thin scrollbar. |
+| **Scroll-Driven Animations (`view()`)**                  | Chromium 115+, Safari 26+ | Wrapped in `@supports` & `prefers-reduced-motion: no-preference`; cards remain crisp at full opacity without animation.                         |
+| **`field-sizing: content`**                              | Chromium 123+             | Wrapped in `@supports`; falls back to a standard `resize: vertical` textarea with sensible `min-block-size`.                                    |
+| **`:user-invalid` & `:has()`**                           | Baseline Widely Available | Native browser support across Chrome, Edge, Firefox, and Safari.                                                                                |
 
 ---
 

@@ -848,6 +848,162 @@
             </ul>
           </div>
         </section>
+
+        <!-- 10. Smart Form Controls Suite -->
+        <section class="showcase-card" aria-labelledby="heading-forms">
+          <header class="showcase-card__header">
+            <h2 id="heading-forms" class="showcase-card__title">
+              10. Smart Form Controls Suite
+            </h2>
+            <span class="showcase-card__meta"
+              >field-sizing: content • :user-invalid • :has() • role="switch" •
+              0 JS</span
+            >
+          </header>
+
+          <form
+            class="form-suite"
+            action="#heading-forms"
+            method="get"
+            data-form-demo
+          >
+            <fieldset class="form-suite__group">
+              <legend class="form-suite__legend">Project Details</legend>
+
+              <div class="form-field">
+                <label for="repo-name" class="form-field__label"
+                  >Repository Name</label
+                >
+                <input
+                  id="repo-name"
+                  name="repo_name"
+                  type="text"
+                  class="form-field__control"
+                  required
+                  minlength="3"
+                  pattern="[a-z0-9-]+"
+                  placeholder="e.g. ui-primitives"
+                  aria-describedby="repo-name-hint repo-name-error"
+                />
+                <p id="repo-name-hint" class="form-field__hint">
+                  Lowercase letters, numbers, and hyphens only (min. 3
+                  characters).
+                </p>
+                <p id="repo-name-error" class="form-field__error" role="alert">
+                  Enter at least 3 lowercase letters, numbers, or hyphens.
+                </p>
+              </div>
+
+              <div class="form-field">
+                <label for="maintainer-email" class="form-field__label"
+                  >Maintainer Email</label
+                >
+                <input
+                  id="maintainer-email"
+                  name="maintainer_email"
+                  type="email"
+                  class="form-field__control"
+                  required
+                  placeholder="alex@example.com"
+                  aria-describedby="maintainer-email-error"
+                />
+                <p
+                  id="maintainer-email-error"
+                  class="form-field__error"
+                  role="alert"
+                >
+                  Please enter a valid email address.
+                </p>
+              </div>
+
+              <div class="form-field">
+                <label for="release-notes" class="form-field__label"
+                  >Release Notes</label
+                >
+                <textarea
+                  id="release-notes"
+                  name="release_notes"
+                  class="form-field__control form-field__control--textarea"
+                  rows="3"
+                  minlength="10"
+                  required
+                  placeholder="Describe your changes — this field expands automatically as you type..."
+                  aria-describedby="release-notes-hint release-notes-error"
+                ></textarea>
+                <p id="release-notes-hint" class="form-field__hint">
+                  Grows cleanly to fit content via
+                  <code>field-sizing: content</code>.
+                </p>
+                <p
+                  id="release-notes-error"
+                  class="form-field__error"
+                  role="alert"
+                >
+                  Please add at least 10 characters of release notes.
+                </p>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-suite__group">
+              <legend class="form-suite__legend">Deployment Preferences</legend>
+
+              <label class="switch">
+                <span class="switch__text">
+                  <span class="switch__title">Automatic preview builds</span>
+                  <span class="switch__desc"
+                    >Generate an ephemeral URL for every pull request.</span
+                  >
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  name="preview_builds"
+                  class="switch__input"
+                  checked
+                />
+              </label>
+
+              <label class="switch">
+                <span class="switch__text">
+                  <span class="switch__title">Strict accessibility checks</span>
+                  <span class="switch__desc"
+                    >Block merges if Lighthouse accessibility drops below
+                    100.</span
+                  >
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  name="strict_a11y"
+                  class="switch__input"
+                />
+              </label>
+
+              <label class="switch">
+                <span class="switch__text">
+                  <span class="switch__title">Legacy polyfill bundle</span>
+                  <span class="switch__desc"
+                    >Unavailable in zero-dependency mode.</span
+                  >
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  name="legacy_polyfills"
+                  class="switch__input"
+                  disabled
+                />
+              </label>
+            </fieldset>
+
+            <div class="form-suite__actions">
+              <button type="reset" class="btn btn--ghost">Reset</button>
+              <button type="submit" class="btn btn--primary">
+                Validate &amp; Save
+              </button>
+            </div>
+          </form>
+        </section>
       </div>
     </main>
     <footer>
